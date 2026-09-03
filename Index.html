@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Vecinal — Residencial Altos de Valencia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde: #183B2B;
+    --verde-deep: #0F2A1E;
+    --verde-soft: #2E5941;
+    --crema: #F4F0EA;
+    --card: #FBFAF7;
+    --salvia: #D8E0D3;
+    --texto: #1A1A1A;
+    --texto-suave: #4A5750;
+    --claro: #F4F0EA;
+    --linea: rgba(24,59,43,0.14);
+    --radius: 3px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family: 'Cinzel', 'Playfair Display', serif;
+    color:var(--texto);
+    background:var(--crema);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4,h5{
+    font-family: 'Cinzel', serif;
+    font-weight:600;
+    line-height:1.2;
+    color:var(--verde);
+    letter-spacing: 0.5px;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  /* Logo styling */
+  .logo-img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .logo-img.large {
+    width: 140px;
+    height: 140px;
+  }
+
+  /* ===== Header ===== */
+  header{
+    background:var(--verde);
+    position:sticky; top:0; z-index:50;
+    border-bottom:1px solid rgba(244,240,234,0.08);
+  }
+  .nav-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 0;
+    position: relative;
+  }
+  .brand{
+    display:flex; align-items:center; gap:14px;
+  }
+  .brand .mark{
+    width:48px; height:48px; border-radius:50%;
+    overflow: hidden;
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid rgba(244,240,234,0.3);
+  }
+  .brand .title{
+    color:var(--claro);
+  }
+  .brand .title .eyebrow{
+    font-size:10px; letter-spacing:1px; color:rgba(244,240,234,0.6); display:block; margin-bottom:2px; text-transform:uppercase;
+  }
+  .brand .title strong{
+    font-family:'Cinzel', serif; font-size:17px; font-weight:600; display:block; letter-spacing: 0.5px;
+  }
+  nav.menu{display:flex; align-items:center; gap:26px;}
+  nav.menu a{
+    color:rgba(244,240,234,0.88); font-size:13.5px; font-weight:500; letter-spacing:0.5px;
+    padding:6px 0; border-bottom:1px solid transparent; transition:border-color .2s ease, color .2s ease;
+  }
+  nav.menu a:hover{ color:var(--claro); border-color:rgba(244,240,234,0.5); }
+  .menu-toggle{ display:none; }
+  
+  @media (max-width: 920px){
+    nav.menu{ 
+      display: none; 
+      width: 100%; 
+      flex-direction: column; 
+      background: var(--verde-deep); 
+      position: absolute; 
+      top: 100%; 
+      left: 0; 
+      padding: 20px 24px; 
+      border-bottom: 1px solid rgba(244,240,234,0.1);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      gap: 16px;
+      align-items: flex-start;
+    }
+    nav.menu.open{ display: flex; }
+    .menu-toggle{
+      display:block; color:var(--claro); background:none; border:1px solid rgba(244,240,234,0.3);
+      border-radius:var(--radius); padding:8px 12px; font-size:14px; font-family:'Cinzel'; cursor: pointer;
+    }
+  }
+
+  /* ===== Hero ===== */
+  .hero{
+    background: linear-gradient(180deg, var(--verde) 0%, var(--verde-deep) 100%);
+    color:var(--claro); position:relative; overflow:hidden;
+    padding:80px 0 96px;
+  }
+  .hero-inner{ 
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .hero-text { max-width:620px; }
+  .hero .eyebrow{
+    font-size:12px; color:rgba(244,240,234,0.65); margin-bottom:16px; letter-spacing:1px; text-transform:uppercase;
+  }
+  .hero h1{
+    color:var(--claro); font-size:clamp(30px, 4.5vw, 48px); margin-bottom:20px;
+  }
+  .hero p.lead{
+    font-size:16px; color:rgba(244,240,234,0.82); max-width:520px; margin-bottom:32px;
+    font-family: 'Playfair Display', serif;
+  }
+  .hero-logo-container {
+    opacity: 0.85;
+  }
+  .hero-logo-container img {
+    border-radius: 50%;
+    border: 2px solid rgba(244,240,234,0.2);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+  @media (max-width: 820px){
+    .hero-inner{ flex-direction: column-reverse; text-align: center; }
+    .hero p.lead{ margin-left: auto; margin-right: auto; }
+  }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 28px; border-radius:var(--radius);
+    font-weight:600; font-size:13px; cursor:pointer; border:1px solid transparent;
+    letter-spacing: 1px; text-transform: uppercase; font-family: 'Cinzel', serif;
+  }
+  .btn-sm{ padding: 8px 16px; font-size: 11px; }
+  .btn-primary{ background:var(--claro); color:var(--verde-deep); }
+  .btn-primary:hover{ background:#fff; }
+  .btn-outline{ background:transparent; color:var(--claro); border-color:rgba(244,240,234,0.4); }
+  .btn-outline:hover{ border-color:var(--claro); }
+  .btn-dark{ background:var(--verde); color:var(--claro); }
+  .btn-dark:hover{ background:var(--verde-deep); }
+
+  /* ===== Section shell ===== */
+  section{ padding:88px 0; }
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end; gap:24px;
+    margin-bottom:44px; border-bottom:1px solid var(--linea); padding-bottom:24px;
+  }
+  .section-head h2{ font-size:28px; }
+  .section-head p{ color:var(--texto-suave); font-size:14px; max-width:360px; font-family: 'Playfair Display', serif; }
+  
+  .divider-mark{
+    text-align:center; padding:12px 0;
+    display: flex; justify-content: center; align-items: center;
+  }
+  .divider-mark img {
+    width: 32px; height: 32px; border-radius: 50%; opacity: 0.5;
+  }
+
+  /* ===== Anuncios ===== */
+  .anuncios-list{ display:flex; flex-direction:column; gap:1px; background:var(--linea); border:1px solid var(--linea); }
+  .aviso{
+    background:var(--card); padding:26px 28px; display:grid; grid-template-columns:140px 1fr auto; gap:22px; align-items:start;
+    border-left:4px solid var(--verde-soft);
+  }
+  .aviso.alerta{ border-left-color:#8a5a2b; }
+  .aviso.comunicado{ border-left-color:var(--verde); }
+  .aviso .tag{
+    font-size:11px; font-weight:600; color:var(--texto-suave); padding-top:3px; letter-spacing:0.5px;
+  }
+  .aviso h4{ font-size:16px; color:var(--texto); font-weight:600; margin-bottom:6px; }
+  .aviso p{ font-size:14px; color:var(--texto-suave); font-family: 'Playfair Display', serif; }
+  .aviso .fecha{ font-size:12px; color:var(--texto-suave); white-space:nowrap; letter-spacing:0.5px; }
+  @media (max-width:700px){
+    .aviso{ grid-template-columns:1fr; gap:8px; }
+    .aviso .fecha{ order:3; }
+  }
+
+  /* ===== Proyectos carousel ===== */
+  .carousel{
+    display:flex; gap:20px; overflow-x:auto; padding-bottom:12px; scroll-snap-type:x mandatory;
+  }
+  .carousel::-webkit-scrollbar{ height:6px; }
+  .carousel::-webkit-scrollbar-thumb{ background:var(--linea); border-radius:10px; }
+  .proyecto-card{
+    flex:0 0 300px; scroll-snap-align:start; background:var(--card);
+    border:1px solid var(--linea); border-radius:var(--radius); overflow:hidden;
+  }
+  .proyecto-img{
+    height:170px; background:linear-gradient(135deg, var(--verde-soft), var(--verde-deep));
+    display:flex; align-items:center; justify-content:center;
+  }
+  .proyecto-img img {
+    width: 70px; height: 70px; border-radius: 50%; opacity: 0.85;
+  }
+  .proyecto-body{ padding:20px 22px 24px; }
+  .estado{
+    display:inline-block; font-size:10px; font-weight:600; letter-spacing:1px;
+    padding:5px 11px; border-radius:20px; background:var(--salvia); color:var(--verde-deep);
+    margin-bottom:12px;
+  }
+  .estado.planificado{ background:#EDE7DC; color:#6b5a3a; }
+  .estado.completado{ background:var(--verde); color:var(--claro); }
+  .proyecto-body h4{ font-size:15px; font-weight:600; color:var(--texto); margin-bottom:6px; }
+  .proyecto-body p{ font-size:13px; color:var(--texto-suave); font-family: 'Playfair Display', serif; }
+
+  /* ===== Solicitudes ===== */
+  .solicitudes-container{
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .modulo-solicitud{
+    background: var(--card);
+    border: 1px solid var(--linea);
+    border-radius: var(--radius);
+    padding: 32px 36px;
+    display: grid;
+    grid-template-columns: 70px 1fr auto;
+    align-items: center;
+    gap: 28px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .modulo-solicitud:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(24,59,43,0.06);
+  }
+  .icon-box{
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: var(--verde);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--claro);
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .icon-box svg{
+    width: 32px;
+    height: 32px;
+    fill: currentColor;
+  }
+  .modulo-content h3{
+    font-size: 20px;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .modulo-content p{
+    font-size: 14px;
+    color: var(--texto-suave);
+    font-family: 'Playfair Display', serif;
+  }
+  .modulo-tags{
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .tag-item{
+    font-size: 11px;
+    background: rgba(24,59,43,0.06);
+    color: var(--verde-soft);
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+  }
+  .modulo-action{
+    display: flex;
+    align-items: center;
+  }
+
+  @media (max-width:768px){
+    .modulo-solicitud{
+      grid-template-columns: 1fr;
+      text-align: center;
+      justify-items: center;
+      gap: 18px;
+      padding: 28px 20px;
+    }
+    .modulo-tags{
+      justify-content: center;
+    }
+  }
+
+  /* ===== Sección Reglamento / Cómo Funciona ===== */
+  .reglamento-hero-card {
+    background: var(--verde);
+    color: var(--claro);
+    border-radius: var(--radius);
+    padding: 44px 40px;
+    margin-bottom: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+  }
+  .reglamento-hero-card h3 {
+    color: var(--claro);
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+  .reglamento-hero-card p {
+    color: rgba(244,240,234,0.85);
+    font-size: 15px;
+    font-family: 'Playfair Display', serif;
+    max-width: 620px;
+  }
+
+  .roles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .role-card {
+    background: var(--card);
+    border: 1px solid var(--linea);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    border-top: 4px solid var(--verde);
+  }
+  .role-card.inno {
+    border-top-color: var(--verde-soft);
+  }
+  .role-card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .role-card-header h3 {
+    font-size: 20px;
+  }
+  .role-card > p {
+    font-size: 13.5px;
+    color: var(--texto-suave);
+    margin-bottom: 22px;
+    font-family: 'Playfair Display', serif;
+  }
+  .role-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .role-list li {
+    font-size: 14px;
+    color: var(--texto);
+    padding-left: 20px;
+    position: relative;
+    font-family: 'Playfair Display', serif;
+  }
+  .role-list li::before {
+    content: "•";
+    color: var(--verde-soft);
+    font-weight: bold;
+    font-size: 18px;
+    position: absolute;
+    left: 0;
+    top: -2px;
+  }
+  .role-list li strong {
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    color: var(--verde);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  @media (max-width: 860px) {
+    .reglamento-hero-card {
+      flex-direction: column;
+      text-align: center;
+      padding: 32px 24px;
+    }
+    .roles-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ===== Sección Preguntas Frecuentes (FAQ) ===== */
+  .faq-section {
+    background-color: var(--card);
+    border-top: 1px solid var(--linea);
+    border-bottom: 1px solid var(--linea);
+    padding: 60px 0;
+  }
+  .faq-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .faq-toggle-btn-wrap {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .faq-toggle-btn {
+    background-color: var(--verde);
+    color: var(--claro);
+    border: none;
+    padding: 16px 36px;
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: var(--radius);
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(24,59,43,0.15);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+  .faq-toggle-btn:hover {
+    background-color: var(--verde-deep);
+    transform: translateY(-2px);
+  }
+  .faq-content-wrapper {
+    display: none;
+    animation: fadeIn 0.4s ease forwards;
+  }
+  .faq-content-wrapper.active {
+    display: block;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .faq-category-title {
+    font-size: 18px;
+    color: var(--verde);
+    margin: 32px 0 16px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--linea);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .faq-category-title:first-child {
+    margin-top: 0;
+  }
+  .faq-item {
+    background: #fff;
+    border: 1px solid var(--linea);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .faq-question {
+    padding: 18px 20px;
+    font-family: 'Cinzel', serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--texto);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    transition: background-color 0.2s ease;
+  }
+  .faq-question:hover {
+    background-color: rgba(24,59,43,0.02);
+  }
+  .faq-question::after {
+    content: "+";
+    font-size: 20px;
+    color: var(--verde);
+    font-weight: 400;
+    transition: transform 0.2s ease;
+  }
+  .faq-item.open .faq-question::after {
+    content: "-";
+  }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    padding: 0 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: var(--texto-suave);
+    background-color: var(--card);
+  }
+  .faq-item.open .faq-answer {
+    max-height: 300px;
+    padding: 16px 20px 20px 20px;
+    border-top: 1px solid var(--linea);
+  }
+
+  /* ===== Footer ===== */
+  footer{ background:var(--verde-deep); color:var(--claro); padding:64px 0 28px; }
+  .footer-grid{
+    display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:48px; padding-bottom:40px;
+    border-bottom:1px solid rgba(244,240,234,0.12);
+  }
+  @media (max-width:760px){ .footer-grid{ grid-template-columns:1fr; gap:32px; } }
+  .footer-grid h5{
+    font-size:12px; font-weight:600; color:rgba(244,240,234,0.55);
+    margin-bottom:16px; letter-spacing:1px; text-transform:uppercase;
+  }
+  .footer-brand .logo-footer{ width:50px; height:50px; border-radius:50%; margin-bottom:14px; }
+  .footer-grid p{ font-size:13.5px; color:rgba(244,240,234,0.72); max-width:280px; font-family: 'Playfair Display', serif; }
+  .footer-links{ list-style:none; display:flex; flex-direction:column; gap:11px; }
+  .footer-links a{ font-size:13.5px; color:rgba(244,240,234,0.8); }
+  .footer-links a:hover{ color:var(--claro); }
+  .footer-links li.channel{ display:flex; align-items:center; gap:9px; }
+  .copyright{
+    padding-top:24px; font-size:12px; color:rgba(244,240,234,0.45);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+
+  /* ===== WhatsApp Floating Button ===== */
+  .whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 25px;
+    right: 25px;
+    background-color: #25d366;
+    color: #FFF;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+  }
+  .whatsapp-float:hover {
+    transform: scale(1.1);
+    background-color: #20ba5a;
+  }
+  .whatsapp-icon {
+    width: 34px;
+    height: 34px;
+    fill: currentColor;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav-row">
+    <div class="brand">
+      <div class="mark">
+        <img src="Gemini_Generated_Image_z40drqz40drqz40d.jpg" alt="Logo Altos de Valencia" class="logo-img">
+      </div>
+      <div class="title">
+        <span class="eyebrow">Patronato</span>
+        <strong>Residencial Altos de Valencia</strong>
+      </div>
+    </div>
+    <nav class="menu">
+      <a href="#inicio">Inicio</a>
+      <a href="#anuncios">Anuncios y Comunicados</a>
+      <a href="#proyectos">Proyectos y Mejoras</a>
+      <a href="#solicitudes">Gestiones</a>
+      <a href="#reglamento">¿Cómo funciona?</a>
+    </nav>
+    <button class="menu-toggle">Menú ≡</button>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <div class="eyebrow">Portal oficial de la comunidad</div>
+      <h1>Portal Vecinal — Residencial Altos de Valencia</h1>
+      <p class="lead">Plataforma oficial de comunicación, transparencia y gestiones comunitarias del Patronato. Todo lo que necesitas saber sobre tu residencial, en un solo lugar.</p>
+      <div style="display:flex; gap:14px; flex-wrap:wrap;">
+        <a href="#solicitudes" class="btn btn-primary">Ver Solicitudes Rápidas</a>
+        <a href="#anuncios" class="btn btn-outline">Últimos comunicados</a>
+      </div>
+    </div>
+    <div class="hero-logo-container">
+      <img src="Gemini_Generated_Image_z40drqz40drqz40d.jpg" alt="Emblema Altos de Valencia" class="logo-img large">
+    </div>
+  </div>
+</section>
+
+<section id="anuncios">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Anuncios, avisos y comunicados oficiales</h2>
+      <p>Información verificada directamente del Patronato, organizada por tipo.</p>
+    </div>
+
+    <div class="anuncios-list">
+      <div class="aviso comunicado">
+        <div class="tag">📢 COMUNICADO OFICIAL</div>
+        <div>
+          <h4>Convocatoria a Asamblea General Ordinaria</h4>
+          <p>Se convoca a todos los propietarios y vecinos a la Asamblea General Ordinaria el domingo 6 de septiembre para la elección de la nueva directiva del Patronato (Período 2026-2027).</p>
+        </div>
+        <div class="fecha">6 sept, 2026</div>
+      </div>
+
+      <div class="aviso">
+        <div class="tag">📌 AVISO INFORMATIVO</div>
+        <div>
+          <h4>Jornada de vacunación comunitaria</h4>
+          <p>Recordatorio sobre la jornada de vacunación  el miércoles 26 de agosto en las instalaciones del área social de la residencial.</p>
+        </div>
+        <div class="fecha">26 ago, 2026</div>
+      </div>
+
+      <div class="aviso alerta">
+        <div class="tag">📲 CONTROL DE ACCESO</div>
+        <div>
+          <h4>Actualiza tus datos en la app Issy</h4>
+          <p>Estimado residente, le recordamos mantener actualizada la información de la app, Casa, Bloque, Nombre completo.</p>
+          <div style="margin-top:10px;">
+            <a href="https://play.google.com/store/apps/details?id=com.issy.resident&pcampaignid=web_share" target="_blank" class="btn btn-dark btn-sm">Descargar App Issy</a>
+          </div>
+        </div>
+        <div class="fecha">20 ago, 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-mark">
+  <img src="Gemini_Generated_Image_z40drqz40drqz40d.jpg" alt="Separador">
+</div>
+
+<section id="proyectos">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Proyectos y mejoras del Patronato</h2>
+      <p>Seguimiento del avance de las inversiones en la residencial.</p>
+    </div>
+
+    <div class="carousel">
+      <div class="proyecto-card">
+        <div class="proyecto-img">
+          <img src="Gemini_Generated_Image_z40drqz40drqz40d.jpg" alt="Proyecto">
+        </div>
+        <div class="proyecto-body">
+          <span class="estado">EN PROCESO</span>
+          <h4>Renovación de áreas comunes</h4>
+          <p>Remodelación del parque central y zonas de descanso, con nuevo mobiliario y paisajismo.</p>
+        </div>
+      </div>
+      <div class="proyecto-card">
+        <div class="proyecto-img">
+          <img src="Gemini_Generated_Image_z40drqz40drqz40d.jpg" alt="Proyecto">
+        </div>
+        <div class="proyecto-body">
+          <span class="estado completado">COMPLETADO</span>
+          <h4>Iluminación LED perimetral</h4>
+          <p>Sustitución total de luminarias en calles principales, reduciendo el consumo energético en un 40%.</p>
+        </div>
+      </div>
+      <div class="proyecto-card">
+        <div class="proyecto-img">
+          <img src="Gemini_Generated_Image_z40drqz40drqz40d.jpg" alt="Proyecto">
+        </div>
+        <div class="proyecto-body">
+          <span class="estado">EN PROCESO</span>
+          <h4>Mejoras en garita y controles de acceso</h4>
+          <p>Instalación de nuevas cámaras y sistema de control vehicular con reconocimiento de placas.</p>
+        </div>
+      </div>
+      <div class="proyecto-card">
+        <div class="proyecto-img">
+          <img src="Gemini_Generated_Image_z40drqz40drqz40d.jpg" alt="Proyecto">
+        </div>
+        <div class="proyecto-body">
+          <span class="estado planificado">PLANIFICADO</span>
+          <h4>Paisajismo de entrada principal</h4>
+          <p>Rediseño del jardín de acceso con especies nativas de bajo mantenimiento.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-mark">
+  <img src="Gemini_Generated_Image_z40drqz40drqz40d.jpg" alt="Separador">
+</div>
+
+<section id="solicitudes">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Centro de solicitudes y trámites</h2>
+      <p>Gestión directa de registros, visitas y dispositivos de acceso de forma rápida y digital.</p>
+    </div>
+
+    <div class="solicitudes-container">
+
+      <!-- 1. Opción: Nuevo Residente -->
+      <div class="modulo-solicitud">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+          </svg>
+        </div>
+        <div class="modulo-content">
+          <h3>Registro de Nuevo Residente</h3>
+          <p>Alta en la base de datos oficial de la residencial para nuevos propietarios.</p>
+        </div>
+        <div class="modulo-action">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSdE77GTkS8NiBQnaiTwGbT0glmQgbiKi41IoOWWdrqats1UeQ/viewform?usp=header" target="_blank" class="btn btn-dark">Iniciar registro</a>
+        </div>
+      </div>
+
+      <!-- 2. Opción: Reposiciones y Adicionales -->
+      <div class="modulo-solicitud">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24">
+            <path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2zm-12 5h4v2H8z"/>
+          </svg>
+        </div>
+        <div class="modulo-content">
+          <h3>Reposiciones y Adicionales</h3>
+          <p>Solicitud de tarjetas RFID de repuesto/adicionales y gestión de usuarios adicionales para la app Issy.</p>
+          <div class="modulo-tags">
+            <span class="tag-item">Tarjeta RFID repuesto</span>
+            <span class="tag-item">Tarjeta RFID adicional</span>
+            <span class="tag-item">Usuario App Issy</span>
+          </div>
+        </div>
+        <div class="modulo-action">
+          <a href="https://forms.gle/h1TiPS6odFYwgA7f7" target="_blank" class="btn btn-dark">Solicitar adicionales</a>
+        </div>
+      </div>
+
+      <!-- 3. Opción: App Issy con el nombre de archivo exacto -->
+      <div class="modulo-solicitud">
+        <div class="icon-box">
+          <img src="Captura de pantalla 2026-09-02 142023.png" alt="App Issy Icon" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+        </div>
+        <div class="modulo-content">
+          <h3>App Issy Residentes (Control de Visitas, anuncios y pagos)</h3>
+          <p>Descarga la aplicación oficial para pre-autorizar visitas, generar códigos de ingreso y agilizar la entrada en garita.</p>
+          <div class="modulo-tags">
+            <span class="tag-item">Autorización de visitas</span>
+            <span class="tag-item">Ingreso exprés</span>
+            <span class="tag-item">Android / Google Play</span>
+          </div>
+        </div>
+        <div class="modulo-action">
+          <a href="https://play.google.com/store/apps/details?id=com.issy.resident&pcampaignid=web_share" target="_blank" class="btn btn-dark">Descargar App</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider-mark">
+  <img src="Gemini_Generated_Image_z40drqz40drqz40d.jpg" alt="Separador">
+</div>
+
+<section id="reglamento">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>¿Cómo funciona la residencial?</h2>
+      <p>Conocimiento de las normas, instructivos y roles administrativos que guían la convivencia comunitaria.</p>
+    </div>
+
+    <!-- Banner Reglamento Interno -->
+    <div class="reglamento-hero-card">
+      <div>
+        <h3>Normas de convivencia e instructivos internos</h3>
+        <p>Nuestra comunidad se rige por normas de convivencia e instructivos internos diseñados para garantizar la tranquilidad, el orden, la seguridad y la plusvalía de Altos de Valencia. Te invitamos a conocer detalladamente los derechos, deberes y procedimentos oficiales que guían nuestra vida comunitaria.</p>
+      </div>
+      <div>
+        <a href="https://drive.google.com/file/d/10o-VCBKCoZi0p6LqPfheP9ESmeh2-KSv/view?usp=sharing" target="_blank" class="btn btn-primary" style="white-space: nowrap;">📄 Consulta el Reglamento Interno</a>
+      </div>
+    </div>
+
+    <!-- Desglose de Roles y Responsabilidades -->
+    <div style="margin-top: 56px;">
+      <h3 style="font-size: 24px; margin-bottom: 12px; text-align: center;">Roles y Responsabilidades</h3>
+      <p style="text-align: center; color: var(--texto-suave); font-family: 'Playfair Display', serif; max-width: 680px; margin: 0 auto 36px;">El bienestar y la administración de la residencial son el resultado de un trabajo coordinado entre el Patronato y la desarrolladora. A continuación, te explicamos el alcance de cada uno:</p>
+
+      <div class="roles-grid">
+        
+        <!-- Patronato -->
+        <div class="role-card">
+          <div class="role-card-header">
+            <span style="font-size: 28px;">🏛️</span>
+            <h3>Patronato Altos de Valencia</h3>
+          </div>
+          <p>Como representación de los vecinos, el Patronato se enfoca en la innovación, modernización y supervisión comunitaria:</p>
+          <ul class="role-list">
+            <li>
+              <strong>Control de Accesos y Tecnología</strong>
+              Gestión del sistema de ingresos y la aplicación móvil para el control de visitas.
+            </li>
+            <li>
+              <strong>Seguridad</strong>
+              Supervisión constante del servicio de seguridad privada y evaluación de sus funciones.
+            </li>
+            <li>
+              <strong>Proyectos de Mejora</strong>
+              Desarrollo e implementación de mejoras continuas en la infraestructura, seguridad e instalaciones de uso común.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Grupo INNO -->
+        <div class="role-card inno">
+          <div class="role-card-header">
+            <span style="font-size: 28px;">🏢</span>
+            <h3>Grupo INNO (Inmobiliaria del Norte)</h3>
+          </div>
+          <p>Como empresa desarrolladora y administradora del proyecto, mantiene a su cargo la operación de los servicios centrales:</p>
+          <ul class="role-list">
+            <li>
+              <strong>Agua Potable</strong>
+              Administración, mantenimiento y distribución del servicio de agua potable.
+            </li>
+            <li>
+              <strong>Servicio de Seguridad</strong>
+              Administración y contratación directa del personal de seguridad (bajo la supervisión del Patronato).
+            </li>
+            <li>
+              <strong>Casa Club</strong>
+              Gestión, mantenimiento y reservas del área social.
+            </li>
+            <li>
+              <strong>Áreas Verdes</strong>
+              Mantenimiento y conservación de parques, jardines y áreas comunales.
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Sección Preguntas Frecuentes (FAQ) -->
+<div class="faq-section" id="faq">
+  <div class="wrap">
+    <div class="faq-container">
+      <div class="faq-toggle-btn-wrap">
+        <button class="faq-toggle-btn" id="faqToggleBtn">Preguntas Frecuentes — Altos de Valencia</button>
+      </div>
+      
+      <div class="faq-content-wrapper" id="faqContent">
+        
+        <h3 class="faq-category-title">📱 Acceso y visitas</h3>
+        
+        <div class="faq-item">
+          <div class="faq-question">1. ¿Qué debe hacer mi visita al llegar a la residencial?</div>
+          <div class="faq-answer">Debe ingresar por el punto de control principal, detenerse en la caseta, bajar los vidrios y presentar su identificación y código de acceso.</div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">2. ¿Puede la seguridad revisar el vehículo de mi visita?</div>
+          <div class="faq-answer">Sí. El personal de seguridad puede realizar inspecciones de vehículos, cajuelas y compartimientos de carga al ingresar o salir.</div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">3. ¿Necesito autorización para sacar muebles o bienes de mi vivienda?</div>
+          <div class="faq-answer">Sí. Debes notificar previamente a la caseta vía WhatsApp y autorizar por escrito la salida de los bienes.</div>
+        </div>
+
+        <h3 class="faq-category-title">👷 Trabajadores, contratistas y mudanzas</h3>
+        
+        <div class="faq-item">
+          <div class="faq-question">4. ¿Quiero hacer una remodelación, qué debo tomar en cuenta?</div>
+          <div class="faq-answer">Los trabajos deben cumplirse dentro de los horarios permitidos: lunes a viernes de 7:00 a. m. a 5:00 p. m. y sábados de 8:00 a. m. a 3:00 p. m. No se permite trabajar domingos ni feriados nacionales.</div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">5. ¿Puede ingresar un trabajador que no está registrado?</div>
+          <div class="faq-answer">No. Todo trabajador debe estar incluido en el padrón autorizado vigente.</div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">6. ¿Necesito autorización para una mudanza?</div>
+          <div class="faq-answer">Las mudanzas y el transporte de cargas grandes deben realizarse de lunes a viernes de 8:00 a. m. a 5:00 p. m. Los fines de semana y feriados requieren autorización escrita.</div>
+        </div>
+
+        <h3 class="faq-category-title">🔊 Ruido, convivencia y servicios</h3>
+        
+        <div class="faq-item">
+          <div class="faq-question">7. ¿Qué hago si un vecino está haciendo demasiado ruido?</div>
+          <div class="faq-answer">Si el ruido afecta la tranquilidad de tu vivienda, puedes reportar la situación a través de los canales oficiales de atención de la residencial.</div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">8. ¿Puedo colocar un anuncio, rótulo o publicidad en áreas comunes?</div>
+          <div class="faq-answer">No. No está permitida la colocación de anuncios o propaganda en calles, postes, aceras, portones u otras áreas comunes.</div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">9. ¿Quién se encarga del mantenimiento de las áreas verdes?</div>
+          <div class="faq-answer">El mantenimiento ordinario corresponde a Inmobiliaria del Norte (Grupo INNO). Si tienes problemas, comunícate con Grupo INNO al +504 8748-2833 o acude a su oficina administrativa en el Bloque A1, Etapa Altos de Valencia.</div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">10. ¿Cómo reporto problemas con el suministro, calidad o facturación del servicio de agua?</div>
+          <div class="faq-answer">Cualquier inconveniente relacionado con el suministro, la calidad, reclamos de facturación, precios o cobros del agua debe gestionarse directamente con Grupo INNO al +504 8748-2833.</div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">11. ¿Cómo pago mi recibo de agua?</div>
+          <div class="faq-answer">El pago se realiza mediante el portal de pagos de Ficohsa en su banca en línea.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="Gemini_Generated_Image_z40drqz40drqz40d.jpg" alt="Logo Footer" class="logo-footer">
+        <p><strong style="color:var(--claro); font-family: 'Cinzel';">Patronato Residencial Altos de Valencia</strong><br>Trabajando por la seguridad, transparencia y plusvalía de nuestra comunidad.</p>
+      </div>
+      <div>
+        <h5>Canales oficiales</h5>
+        <ul class="footer-links">
+          <li class="channel">💬 <a href="https://wa.me/50492631045" target="_blank">WhatsApp Patronato</a></li>
+          <li class="channel">✉️ <a href="mailto:patronatoaltosdevalencia@gmail.com">patronatoaltosdevalencia@gmail.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Enlaces rápidos</h5>
+        <ul class="footer-links">
+          <li><a href="https://play.google.com/store/apps/details?id=com.issy.resident&pcampaignid=web_share" target="_blank">Descargar App Issy</a></li>
+          <li><a href="https://drive.google.com/file/d/10o-VCBKCoZi0p6LqPfheP9ESmeh2-KSv/view?usp=sharing" target="_blank">Reglamento Interno</a></li>
+          <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdE77GTkS8NiBQnaiTwGbT0glmQgbiKi41IoOWWdrqats1UeQ/viewform?usp=header" target="_blank">Registro Residentes</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 Patronato Residencial Altos de Valencia. Todos los derechos reservados.</span>
+      <span>Diseño de maqueta — versión institucional</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/50492631045" class="whatsapp-float" target="_blank" aria-label="Contacto por WhatsApp">
+  <svg class="whatsapp-icon" viewBox="0 0 24 24">
+    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.572-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+  </svg>
+</a>
+
+<!-- Scripts para el menú responsivo y acordeón de FAQ -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Menú hamburguesa superior
+    const toggleButton = document.querySelector('.menu-toggle');
+    const menu = document.querySelector('nav.menu');
+
+    if (toggleButton && menu) {
+      toggleButton.addEventListener('click', () => {
+        menu.classList.toggle('open');
+        const isOpen = menu.classList.contains('open');
+        toggleButton.textContent = isOpen ? 'Cerrar ✕' : 'Menú ≡';
+      });
+
+      const menuLinks = menu.querySelectorAll('a');
+      menuLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          menu.classList.remove('open');
+          toggleButton.textContent = 'Menú ≡';
+        });
+      });
+    }
+
+    // Botón principal de Preguntas Frecuentes
+    const faqToggleBtn = document.getElementById('faqToggleBtn');
+    const faqContent = document.getElementById('faqContent');
+
+    if (faqToggleBtn && faqContent) {
+      faqToggleBtn.addEventListener('click', () => {
+        faqContent.classList.toggle('active');
+        const isExpanded = faqContent.classList.contains('active');
+        faqToggleBtn.textContent = isExpanded ? 'Ocultar Preguntas Frecuentes' : 'Preguntas Frecuentes — Altos de Valencia';
+      });
+    }
+
+    // Despliegue individual de las preguntas (Acordeón)
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      const question = item.querySelector('.faq-question');
+      question.addEventListener('click', () => {
+        // Opcional: si deseas que solo una esté abierta a la vez, descomenta el siguiente bloque:
+        /*
+        faqItems.forEach(otherItem => {
+          if (otherItem !== item) otherItem.classList.remove('open');
+        });
+        */
+        item.classList.toggle('open');
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
