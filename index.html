@@ -149,10 +149,11 @@
   }
 
   .btn{
-    display:inline-flex; align-items:center; gap:8px;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
     padding:14px 28px; border-radius:var(--radius);
     font-weight:600; font-size:13px; cursor:pointer; border:1px solid transparent;
     letter-spacing: 1px; text-transform: uppercase; font-family: 'Cinzel', serif;
+    transition: background 0.2s ease;
   }
   .btn-sm{ padding: 8px 16px; font-size: 11px; }
   .btn-primary{ background:var(--claro); color:var(--verde-deep); }
@@ -197,34 +198,6 @@
     .aviso{ grid-template-columns:1fr; gap:8px; }
     .aviso .fecha{ order:3; }
   }
-
-  /* ===== Proyectos carousel ===== */
-  .carousel{
-    display:flex; gap:20px; overflow-x:auto; padding-bottom:12px; scroll-snap-type:x mandatory;
-  }
-  .carousel::-webkit-scrollbar{ height:6px; }
-  .carousel::-webkit-scrollbar-thumb{ background:var(--linea); border-radius:10px; }
-  .proyecto-card{
-    flex:0 0 300px; scroll-snap-align:start; background:var(--card);
-    border:1px solid var(--linea); border-radius:var(--radius); overflow:hidden;
-  }
-  .proyecto-img{
-    height:170px; background:linear-gradient(135deg, var(--verde-soft), var(--verde-deep));
-    display:flex; align-items:center; justify-content:center;
-  }
-  .proyecto-img img {
-    width: 70px; height: 70px; border-radius: 50%; opacity: 0.85;
-  }
-  .proyecto-body{ padding:20px 22px 24px; }
-  .estado{
-    display:inline-block; font-size:10px; font-weight:600; letter-spacing:1px;
-    padding:5px 11px; border-radius:20px; background:var(--salvia); color:var(--verde-deep);
-    margin-bottom:12px;
-  }
-  .estado.planificado{ background:#EDE7DC; color:#6b5a3a; }
-  .estado.completado{ background:var(--verde); color:var(--claro); }
-  .proyecto-body h4{ font-size:15px; font-weight:600; color:var(--texto); margin-bottom:6px; }
-  .proyecto-body p{ font-size:13px; color:var(--texto-suave); font-family: 'Playfair Display', serif; }
 
   /* ===== Solicitudes ===== */
   .solicitudes-container{
@@ -561,9 +534,107 @@
     height: 34px;
     fill: currentColor;
   }
+
+  /* ===== Pop-up Modal Estilizado ===== */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 42, 30, 0.7);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+  .modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+  .modal-card {
+    background: var(--card);
+    border: 1px solid var(--linea);
+    border-radius: var(--radius);
+    max-width: 480px;
+    width: 100%;
+    padding: 36px 30px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+  }
+  .modal-overlay.active .modal-card {
+    transform: translateY(0);
+  }
+  .modal-icon {
+    width: 54px;
+    height: 54px;
+    background: var(--salvia);
+    color: var(--verde);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    font-size: 24px;
+  }
+  .modal-card h3 {
+    font-size: 20px;
+    color: var(--verde);
+    margin-bottom: 12px;
+  }
+  .modal-card p {
+    font-size: 14.5px;
+    color: var(--texto-suave);
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+  .modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .modal-close-text {
+    background: none;
+    border: none;
+    color: var(--texto-suave);
+    font-size: 12px;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 6px;
+    margin-top: 4px;
+    transition: color 0.2s ease;
+  }
+  .modal-close-text:hover {
+    color: var(--verde);
+    text-decoration: underline;
+  }
 </style>
 </head>
 <body>
+
+<!-- Pop-up de Nuevo Residente -->
+<div class="modal-overlay" id="welcomeModal">
+  <div class="modal-card">
+    <div class="modal-icon">🏠</div>
+    <h3>¿Eres nuevo residente?</h3>
+    <p>¿O aún no cuentas con los accesos a la residencial? Haz clic aquí para registrarte y formar parte de nuestra comunidad.</p>
+    <div class="modal-actions">
+      <a href="https://forms.gle/qjiWwrPwQefq3dfx8" target="_blank" class="btn btn-dark" id="registerBtn">Registro de nuevo residente</a>
+      <button class="modal-close-text" id="closeModalBtn">Cerrar</button>
+    </div>
+  </div>
+</div>
 
 <header>
   <div class="wrap nav-row">
@@ -579,7 +650,6 @@
     <nav class="menu">
       <a href="#inicio">Inicio</a>
       <a href="#anuncios">Anuncios y Comunicados</a>
-      <a href="#proyectos">Clubs</a>
       <a href="#solicitudes">Gestiones</a>
       <a href="#reglamento">¿Cómo funciona?</a>
     </nav>
@@ -621,7 +691,6 @@
         <div class="fecha">7 sept, 2026</div>
       </div>
 
-     <div class="anuncios-list">
       <div class="aviso comunicado">
         <div class="tag">📢 COMUNICADO OFICIAL</div>
         <div>
@@ -645,7 +714,6 @@
     </div>
   </div>
 </section>
-
 
 <div class="divider-mark">
   <img src="Gemini_Generated_Image_z40drqz40drqz40d.jpg" alt="Separador">
@@ -672,7 +740,7 @@
           <p>Alta en la base de datos oficial de la residencial para nuevos propietarios.</p>
         </div>
         <div class="modulo-action">
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSdE77GTkS8NiBQnaiTwGbT0glmQgbiKi41IoOWWdrqats1UeQ/viewform?usp=header" target="_blank" class="btn btn-dark">Iniciar registro</a>
+          <a href="https://forms.gle/qjiWwrPwQefq3dfx8" target="_blank" class="btn btn-dark">Iniciar registro</a>
         </div>
       </div>
 
@@ -697,7 +765,7 @@
         </div>
       </div>
 
-      <!-- 3. Opción: App Issy con el nombre de archivo exacto -->
+      <!-- 3. Opción: App Issy -->
       <div class="modulo-solicitud">
         <div class="icon-box">
           <img src="Captura de pantalla 2026-09-02 142023.png" alt="App Issy Icon" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
@@ -748,7 +816,6 @@
       <p style="text-align: center; color: var(--texto-suave); font-family: 'Playfair Display', serif; max-width: 680px; margin: 0 auto 36px;">El bienestar y la administración de la residencial son el resultado de un trabajo coordinado entre el Patronato y la desarrolladora. A continuación, te explicamos el alcance de cada uno:</p>
 
       <div class="roles-grid">
-        
         <!-- Patronato -->
         <div class="role-card">
           <div class="role-card-header">
@@ -798,7 +865,6 @@
             </li>
           </ul>
         </div>
-
       </div>
     </div>
 
@@ -814,7 +880,6 @@
       </div>
       
       <div class="faq-content-wrapper" id="faqContent">
-        
         <h3 class="faq-category-title">📱 Acceso y visitas</h3>
         
         <div class="faq-item">
@@ -852,30 +917,9 @@
         <h3 class="faq-category-title">🔊 Ruido, convivencia y servicios</h3>
         
         <div class="faq-item">
-          <div class="faq-question">7. ¿Qué hago si un vecino está haciendo demasiado ruido?</div>
-          <div class="faq-answer">Si el ruido afecta la tranquilidad de tu vivienda, puedes reportar la situación a través de los canales oficiales de atención de la residencial.</div>
-        </div>
-        
-        <div class="faq-item">
-          <div class="faq-question">8. ¿Puedo colocar un anuncio, rótulo o publicidad en áreas comunes?</div>
-          <div class="faq-answer">No. No está permitida la colocación de anuncios o propaganda en calles, postes, aceras, portones u otras áreas comunes.</div>
-        </div>
-        
-        <div class="faq-item">
-          <div class="faq-question">9. ¿Quién se encarga del mantenimiento de las áreas verdes?</div>
-          <div class="faq-answer">El mantenimiento ordinario corresponde a Inmobiliaria del Norte (Grupo INNO). Si tienes problemas, comunícate con Grupo INNO al +504 8748-2833 o acude a su oficina administrativa en el Bloque A1, Etapa Altos de Valencia.</div>
-        </div>
-        
-        <div class="faq-item">
-          <div class="faq-question">10. ¿Cómo reporto problemas con el suministro, calidad o facturación del servicio de agua?</div>
+          <div class="faq-question">7. ¿Cómo reporto problemas con el suministro, calidad o facturación del servicio de agua?</div>
           <div class="faq-answer">Cualquier inconveniente relacionado con el suministro, la calidad, reclamos de facturación, precios o cobros del agua debe gestionarse directamente con Grupo INNO al +504 8748-2833.</div>
         </div>
-        
-        <div class="faq-item">
-          <div class="faq-question">11. ¿Cómo pago mi recibo de agua?</div>
-          <div class="faq-answer">El pago se realiza mediante el portal de pagos de Ficohsa en su banca en línea.</div>
-        </div>
-
       </div>
     </div>
   </div>
@@ -900,7 +944,7 @@
         <ul class="footer-links">
           <li><a href="https://play.google.com/store/apps/details?id=com.issy.resident&pcampaignid=web_share" target="_blank">Descargar App Issy</a></li>
           <li><a href="https://drive.google.com/file/d/10o-VCBKCoZi0p6LqPfheP9ESmeh2-KSv/view?usp=sharing" target="_blank">Reglamento Interno</a></li>
-          <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdE77GTkS8NiBQnaiTwGbT0glmQgbiKi41IoOWWdrqats1UeQ/viewform?usp=header" target="_blank">Registro Residentes</a></li>
+          <li><a href="https://forms.gle/qjiWwrPwQefq3dfx8" target="_blank">Registro Residentes</a></li>
         </ul>
       </div>
     </div>
@@ -917,7 +961,7 @@
   </svg>
 </a>
 
-<!-- Scripts para el menú responsivo y acordeón de FAQ -->
+<!-- Scripts generales, menú y lógica del Modal Emergente -->
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     // Menú hamburguesa superior
@@ -957,14 +1001,45 @@
     faqItems.forEach(item => {
       const question = item.querySelector('.faq-question');
       question.addEventListener('click', () => {
-        // Opcional: si deseas que solo una esté abierta a la vez, descomenta el siguiente bloque:
-        /*
-        faqItems.forEach(otherItem => {
-          if (otherItem !== item) otherItem.classList.remove('open');
-        });
-        */
         item.classList.toggle('open');
       });
+    });
+
+    // ===== Lógica del Modal Emergente de Nuevo Residente =====
+    const welcomeModal = document.getElementById('welcomeModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const registerBtn = document.getElementById('registerBtn');
+
+    // Comprobar si el usuario ya cerró el modal en esta sesión de navegación
+    const modalClosed = sessionStorage.getItem('valencia_modal_closed');
+
+    if (!modalClosed) {
+      // Mostrar con un pequeño retraso al abrir la web para que luzca fluido
+      setTimeout(() => {
+        welcomeModal.classList.add('active');
+      }, 400);
+    }
+
+    // Función para cerrar el modal
+    const closeModal = () => {
+      welcomeModal.classList.remove('active');
+      sessionStorage.setItem('valencia_modal_closed', 'true');
+    };
+
+    if (closeModalBtn) {
+      closeModalBtn.addEventListener('click', closeModal);
+    }
+
+    // Si hace clic en el botón de registro, también podemos cerrar el modal al abrir el enlace
+    if (registerBtn) {
+      registerBtn.addEventListener('click', closeModal);
+    }
+
+    // Cerrar también si hace clic fuera de la tarjeta central
+    welcomeModal.addEventListener('click', (e) => {
+      if (e.target === welcomeModal) {
+        closeModal();
+      }
     });
   });
 </script>
