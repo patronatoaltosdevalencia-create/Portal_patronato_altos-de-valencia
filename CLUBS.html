@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Próximamente: Clubs y Entretenimiento — Residencial Altos de Valencia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde: #183B2B;
+    --verde-deep: #0F2A1E;
+    --verde-soft: #2E5941;
+    --crema: #F4F0EA;
+    --card: #FBFAF7;
+    --salvia: #D8E0D3;
+    --texto: #1A1A1A;
+    --texto-suave: #4A5750;
+    --claro: #F4F0EA;
+    --linea: rgba(24,59,43,0.14);
+    --radius: 3px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family: 'Cinzel', 'Playfair Display', serif;
+    color:var(--texto);
+    background:var(--crema);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  h1,h2,h3,h4,h5{
+    font-family: 'Cinzel', serif;
+    font-weight:600;
+    line-height:1.2;
+    color:var(--verde);
+    letter-spacing: 0.5px;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  /* Logo styling */
+  .logo-img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .logo-img.large {
+    width: 130px;
+    height: 130px;
+  }
+
+  /* ===== Header ===== */
+  header{
+    background:var(--verde);
+    border-bottom:1px solid rgba(244,240,234,0.08);
+  }
+  .nav-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 0;
+  }
+  .brand{
+    display:flex; align-items:center; gap:14px;
+  }
+  .brand .mark{
+    width:48px; height:48px; border-radius:50%;
+    overflow: hidden;
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid rgba(244,240,234,0.3);
+  }
+  .brand .title{
+    color:var(--claro);
+  }
+  .brand .title .eyebrow{
+    font-size:10px; letter-spacing:1px; color:rgba(244,240,234,0.6); display:block; margin-bottom:2px; text-transform:uppercase;
+  }
+  .brand .title strong{
+    font-family:'Cinzel', serif; font-size:17px; font-weight:600; display:block; letter-spacing: 0.5px;
+  }
+  .badge-status {
+    background: rgba(216, 224, 211, 0.15);
+    color: var(--salvia);
+    font-size: 11px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    font-family: 'Cinzel', serif;
+    text-transform: uppercase;
+    border: 1px solid rgba(216, 224, 211, 0.3);
+  }
+
+  /* ===== Hero / Main Section ===== */
+  .hero{
+    background: linear-gradient(180deg, var(--verde) 0%, var(--verde-deep) 100%);
+    color:var(--claro);
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 60px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-inner{ 
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    width: 100%;
+  }
+  .hero-text { max-width: 640px; }
+  .hero .eyebrow{
+    font-size:12px; color:rgba(244,240,234,0.65); margin-bottom:16px; letter-spacing:1.5px; text-transform:uppercase;
+  }
+  .hero h1{
+    color:var(--claro); font-size:clamp(28px, 4vw, 44px); margin-bottom:20px;
+  }
+  .hero p.lead{
+    font-size:16px; color:rgba(244,240,234,0.85); max-width:580px; margin-bottom:28px;
+    font-family: 'Playfair Display', serif;
+    line-height: 1.6;
+  }
+  .hero-logo-container img {
+    border-radius: 50%;
+    border: 2px solid rgba(244,240,234,0.25);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+  }
+
+  @media (max-width: 860px){
+    .hero-inner{ flex-direction: column-reverse; text-align: center; }
+    .hero p.lead{ margin-left: auto; margin-right: auto; }
+    .badge-status { display: none; }
+  }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 28px; border-radius:var(--radius);
+    font-weight:600; font-size:13px; cursor:pointer; border:1px solid transparent;
+    letter-spacing: 1px; text-transform: uppercase; font-family: 'Cinzel', serif;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .btn-primary{ background:var(--claro); color:var(--verde-deep); }
+  .btn-primary:hover{ background:#fff; transform: translateY(-2px); }
+  .btn-outline{ background:transparent; color:var(--claro); border-color:rgba(244,240,234,0.4); }
+  .btn-outline:hover{ border-color:var(--claro); background: rgba(255,255,255,0.05); }
+
+  /* ===== Teaser Feature Box ===== */
+  .teaser-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(244, 240, 234, 0.15);
+    border-left: 4px solid #d4af37; /* Toque dorado elegante */
+    padding: 20px 24px;
+    border-radius: var(--radius);
+    margin-bottom: 28px;
+  }
+  .teaser-box h4 {
+    color: var(--claro);
+    font-size: 15px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .teaser-box p {
+    font-size: 13.5px;
+    color: rgba(244, 240, 234, 0.75);
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* ===== Footer ===== */
+  footer{ background:var(--verde-deep); color:var(--claro); padding:28px 0; border-top: 1px solid rgba(244,240,234,0.08); }
+  .copyright{
+    font-size:12px; color:rgba(244,240,234,0.5);
+    display:flex; justify-content:space-between; align-items: center; flex-wrap:wrap; gap:10px;
+  }
+  .footer-contact-links {
+    display: flex;
+    gap: 20px;
+  }
+  .footer-contact-links a {
+    color: rgba(244,240,234,0.8);
+    transition: color 0.2s;
+  }
+  .footer-contact-links a:hover {
+    color: var(--claro);
+  }
+
+  /* ===== WhatsApp Floating Button ===== */
+  .whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 25px;
+    right: 25px;
+    background-color: #25d366;
+    color: #FFF;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+  }
+  .whatsapp-float:hover {
+    transform: scale(1.1);
+    background-color: #20ba5a;
+  }
+  .whatsapp-icon {
+    width: 34px;
+    height: 34px;
+    fill: currentColor;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav-row">
+    <div class="brand">
+      <div class="mark">
+        <img src="Gemini_Generated_Image_z40drqz40drqz40d.jpg" alt="Logo Altos de Valencia" class="logo-img">
+      </div>
+      <div class="title">
+        <span class="eyebrow">Patronato</span>
+        <strong>Residencial Altos de Valencia</strong>
+      </div>
+    </div>
+    <div class="badge-status">
+      ✨ Próximo Lanzamiento
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <div class="eyebrow">Nuevo Módulo Vecinal</div>
+      <h1>Un espacio diseñado para conectar pasiones y comunidad</h1>
+      <p class="lead">Estamos afinando los últimos detalles de un rincón exclusivo dentro de nuestro portal. Prepárate para descubrir una nueva forma de integrar clubs, actividades recreativas y el entretenimiento que fortalece la convivencia en Altos de Valencia.</p>
+      
+      <div class="teaser-box">
+        <h4>🎯 ¿Qué estamos preparando para ti?</h4>
+        <p>Espacios interactivos para registrarte en iniciativas locales, proponer actividades de esparcimiento y conectar con vecinos que comparten tus mismos intereses. ¡Muy pronto habilitaremos el acceso completo!</p>
+      </div>
+
+      <div style="display:flex; gap:14px; flex-wrap:wrap;">
+        <a href="index.html" class="btn btn-primary">← Volver al Portal Principal</a>
+        <a href="https://wa.me/50492631045" target="_blank" class="btn btn-outline">💬 Sugerir una idea o club</a>
+      </div>
+    </div>
+    
+    <div class="hero-logo-container">
+      <img src="Gemini_Generated_Image_z40drqz40drqz40d.jpg" alt="Emblema Altos de Valencia" class="logo-img large">
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="copyright">
+      <span>© Patronato Residencial Altos de Valencia 2025 - 2026. Todos los derechos reservados.</span>
+      <div class="footer-contact-links">
+        <a href="index.html">Portal Principal</a>
+        <a href="https://wa.me/50492631045" target="_blank">WhatsApp Patronato</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/50492631045" class="whatsapp-float" target="_blank" aria-label="Contacto por WhatsApp">
+  <svg class="whatsapp-icon" viewBox="0 0 24 24">
+    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.572-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+  </svg>
+</a>
+
+</body>
+</html>
