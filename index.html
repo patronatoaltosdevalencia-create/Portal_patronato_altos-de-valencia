@@ -65,7 +65,7 @@ nav.menu a.active{color:#fff;border-color:var(--brass-lt)}
   nav.menu a{display:flex;align-items:center;min-height:44px;border-bottom:1px solid rgba(242,241,234,.1)}
 }
 
-/* Hero: lo primero que necesita un vecino son sus gestiones */
+/* Hero */
 .hero{background:var(--verde);color:var(--canvas);padding:var(--s16) 0 var(--s24)}
 .hero-in{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--s12);align-items:center}
 .hero h1{color:var(--canvas);font-size:clamp(2rem,4.6vw,3.25rem);margin-bottom:var(--s6)}
@@ -90,15 +90,15 @@ section.sec-block{padding:var(--s24) 0}
 .chip{font:500 .875rem var(--f-body);padding:var(--s2) var(--s4);border:1px solid var(--line);border-radius:var(--r);background:transparent;color:var(--ink-2);cursor:pointer;min-height:44px}
 .chip[aria-pressed="true"]{background:var(--verde);color:var(--canvas);border-color:var(--verde)}
 
-/* Listas = superficie L1 con marco y divisores */
+/* Listas */
 .list{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 3px rgba(15,42,30,.05)}
-.list>*{border-bottom:1px solid var(--line)} .list>*:last-child{border-bottom:0}
+.list>*{border-bottom:1px solid var(--line)}
+.list>*:last-child{border-bottom:0}
 .aviso{display:grid;grid-template-columns:128px 1fr;gap:var(--s6);padding:var(--s6) var(--s8);border-left:3px solid var(--verde)}
 .aviso.acceso{border-left-color:var(--brass)}
 .aviso[hidden]{display:none}
 .aviso h3{font-size:1.125rem;margin-bottom:var(--s2)}
-.aviso p{color:var(--ink-2);font-size:.9375rem}
-.aviso p{white-space:pre-line}
+.aviso p{color:var(--ink-2);font-size:.9375rem;white-space:pre-line}
 .aviso .kind{color:var(--ink-2);margin-top:var(--s1)}
 .aviso .btn{margin-top:var(--s4)}
 @media(max-width:767.98px){.aviso{grid-template-columns:1fr;gap:var(--s2);padding:var(--s6) var(--s4)}}
@@ -157,10 +157,15 @@ footer{background:var(--verde-deep);color:var(--canvas);padding:var(--s16) 0 var
 .copyright{padding-top:var(--s6);color:rgba(242,241,234,.55)}
 @media(max-width:767.98px){.fgrid{grid-template-columns:1fr;gap:var(--s8)}}
 
-/* WhatsApp */
+/* WhatsApp (derecha) */
 .wa{position:fixed;right:var(--s6);bottom:calc(var(--s6) + env(safe-area-inset-bottom));z-index:100;display:flex;align-items:center;gap:var(--s2);background:var(--verde);color:var(--canvas);border:1px solid rgba(242,241,234,.3);border-radius:999px;padding:var(--s3) var(--s4);font-weight:500;font-size:.875rem;box-shadow:0 2px 8px rgba(15,42,30,.2);min-height:48px}
 .wa svg{width:24px;height:24px;fill:currentColor}
 @media(max-width:767.98px){.wa span{display:none}.wa{padding:var(--s3);right:var(--s4);bottom:calc(var(--s4) + env(safe-area-inset-bottom))}}
+
+/* Emergencias (izquierda) */
+.emerg{position:fixed;left:var(--s6);bottom:calc(var(--s6) + env(safe-area-inset-bottom));z-index:100;display:flex;align-items:center;gap:var(--s2);background:var(--verde-deep);color:var(--canvas);border:1px solid var(--brass-lt);border-radius:999px;padding:var(--s3) var(--s4);font-weight:500;font-size:.875rem;box-shadow:0 2px 8px rgba(15,42,30,.25);min-height:48px;cursor:pointer}
+.emerg svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--brass-lt);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:767.98px){.emerg span{display:none}.emerg{padding:var(--s3);left:var(--s4);bottom:calc(var(--s4) + env(safe-area-inset-bottom))}}
 
 /* Modal */
 .overlay{position:fixed;inset:0;background:rgba(15,42,30,.72);z-index:1000;display:grid;place-items:center;padding:var(--s6);opacity:0;visibility:hidden;transition:opacity var(--m2) var(--in),visibility 0s var(--m2)}
@@ -172,40 +177,71 @@ footer{background:var(--verde-deep);color:var(--canvas);padding:var(--s16) 0 var
 .modal .acts{display:grid;gap:var(--s3)}
 .btn-ghost{background:none;border-color:var(--line);color:var(--ink)}
 
-/* Hover solo en dispositivos con puntero */
-@media(hover:hover){.btn-dark:hover{background:var(--verde-deep)}
-.btn-light:hover{background:#fff}
-.btn-line:hover{border-color:var(--canvas)}
-nav.menu a:hover{color:#fff}
-.quick a:hover{background:rgba(242,241,234,.06)}
-.chip:hover{border-color:var(--verde)}
-.fgrid a:hover,.fgrid button:hover{color:#fff;text-decoration:underline}
-.wa:hover{background:var(--verde-deep)}
-.btn-ghost:hover{border-color:var(--verde)}}
+/* Ficha y advertencia dentro del modal de emergencias */
+.emerg-sheet{margin:0 0 var(--s6);border:1px solid var(--line);border-radius:var(--r);background:var(--canvas);padding:var(--s3) var(--s4)}
+.emerg-sheet>div{display:flex;justify-content:space-between;gap:var(--s4);padding:var(--s2) 0;border-bottom:1px solid var(--line);font-size:.875rem}
+.emerg-sheet>div:last-child{border-bottom:0}
+.emerg-sheet dt{color:var(--ink-2);font-weight:500}
+.emerg-sheet dd{color:var(--ink);font-weight:600;text-align:right}
+.emerg-warn{border-left:3px solid #9b2c2c;padding:var(--s3) var(--s4);background:rgba(155,44,44,.07);border-radius:0 var(--r) var(--r) 0;margin-bottom:var(--s4);font-size:.875rem;color:var(--ink)!important}
 
-/* Movimiento: una entrada en el hero; el resto responde a acciones del usuario */
+/* Hover solo en dispositivos con puntero */
+@media(hover:hover){
+  .btn-dark:hover{background:var(--verde-deep)}
+  .btn-light:hover{background:#fff}
+  .btn-line:hover{border-color:var(--canvas)}
+  nav.menu a:hover{color:#fff}
+  .quick a:hover{background:rgba(242,241,234,.06)}
+  .chip:hover{border-color:var(--verde)}
+  .fgrid a:hover,.fgrid button:hover{color:#fff;text-decoration:underline}
+  .wa:hover{background:var(--verde-deep)}
+  .emerg:hover{background:#5c1d16;border-color:#f3b5a8}
+  .btn-ghost:hover{border-color:var(--verde)}
+}
+
+/* Movimiento */
 @keyframes rise{from{opacity:0;transform:translateY(var(--dy))}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .hero h1,.hero .lead,.hero-cta,.quick{animation:rise var(--m4) var(--out) both}
 .hero .lead{animation-delay:30ms}.hero-cta{animation-delay:60ms}.quick{animation-delay:90ms}
 .aviso{animation:fade var(--m2) var(--out)}
 details[open]>p{animation:rise var(--m3) var(--out)}
-.btn,.chip,.menu-toggle,.wa{transition:transform var(--m1) var(--out)}
-.btn:active,.chip:active,.menu-toggle:active,.wa:active{transform:scale(.98)}
+.btn,.chip,.menu-toggle,.wa,.emerg{transition:transform var(--m1) var(--out)}
+.btn:active,.chip:active,.menu-toggle:active,.wa:active,.emerg:active{transform:scale(.98)}
 @media(max-width:767.98px){.overlay{place-items:end center;padding:0}.modal{max-width:none;border-radius:var(--r) var(--r) 0 0;padding-bottom:calc(var(--s8) + env(safe-area-inset-bottom));transform:translateY(var(--sheet))}}
-@media(prefers-reduced-motion:reduce){:root{--dy:0px;--sheet:0px;--m3:150ms;--m4:150ms}html{scroll-behavior:auto}.btn:active,.chip:active,.menu-toggle:active,.wa:active{transform:none}summary::after{transition:none}}
+@media(prefers-reduced-motion:reduce){:root{--dy:0px;--sheet:0px;--m3:150ms;--m4:150ms}html{scroll-behavior:auto}.btn:active,.chip:active,.menu-toggle:active,.wa:active,.emerg:active{transform:none}summary::after{transition:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#anuncios">Saltar al contenido</a>
 
+<!-- Modal de nuevo residente -->
 <div class="overlay" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt" aria-hidden="true">
   <div class="modal">
     <h2 id="mt">¿Eres nuevo residente?</h2>
     <p>Si aún no tienes tus accesos a la residencial, regístrate para formar parte de la comunidad.</p>
     <div class="acts">
       <a href="https://forms.gle/qjiWwrPwQefq3dfx8" target="_blank" rel="noopener" class="btn btn-dark" data-close>Registrar nuevo residente</a>
-      <button class="btn btn-ghost" data-close>Ya soy residente</button>
+      <button type="button" class="btn btn-ghost" data-close>Ya soy residente</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal exclusivo de emergencias -->
+<div class="overlay" id="emergModal" role="dialog" aria-modal="true" aria-labelledby="emt" aria-hidden="true">
+  <div class="modal">
+    <h2 id="emt">Línea exclusiva de emergencias</h2>
+    <p class="emerg-warn"><strong>Advertencia:</strong> Este número es <strong>únicamente para emergencias</strong> (intrusión, incendio, accidente o riesgo inmediato). No se usa para anunciar visitas, solicitar tarjetas, pagos ni consultas.</p>
+    <dl class="emerg-sheet">
+      <div><dt>Teléfono caseta</dt><dd>+504 9385-4402</dd></div>
+      <div><dt>Cobertura</dt><dd>24/7 (control principal)</dd></div>
+      <div><dt>Ubicación</dt><dd>Garita Altos de Valencia</dd></div>
+      <div><dt>No aplica</dt><dd>Visitas, cuotas, trámites</dd></div>
+    </dl>
+    <div class="acts">
+      <a href="tel:+50493854402" class="btn btn-dark" data-close-emerg>Marcar emergencia ahora</a>
+      <a href="https://wa.me/50492631045" target="_blank" rel="noopener" class="btn btn-ghost" data-close-emerg>Ir a WhatsApp del Patronato (no urgencias)</a>
+      <button type="button" class="btn btn-ghost" data-close-emerg>Cancelar</button>
     </div>
   </div>
 </div>
@@ -271,9 +307,9 @@ details[open]>p{animation:rise var(--m3) var(--out)}
       <article class="aviso acceso" data-t="acceso">
         <div><time class="meta" datetime="2026-10-24">24 oct 2026</time><p class="meta kind">Control de acceso</p></div>
         <div><h3>Ponerse al día con contribuciones y pagos pendientes</h3><p>Les informamos que a partir de la próxima semana se comenzará con la deshabilitación de usuarios por pagos pendientes. El cobro detallado aparece en la app Issy, donde deben subir su comprobante de pago realizando su depósito a la siguiente cuenta BAC Credomatic:
-          
-          Titular: Jose Antonio Polanco Reyes
-          Cuenta: 757268311</p></div>
+
+Titular: Jose Antonio Polanco Reyes
+Cuenta: 757268311</p></div>
       </article>
     </div>
   </div>
@@ -408,6 +444,13 @@ details[open]>p{animation:rise var(--m3) var(--out)}
   </div>
 </footer>
 
+<!-- Botón flotante izquierdo: Emergencias -->
+<button type="button" class="emerg" id="openEmerg" aria-haspopup="dialog" aria-controls="emergModal" aria-label="Teléfono exclusivo de emergencias">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  <span>Emergencias</span>
+</button>
+
+<!-- Botón flotante derecho: WhatsApp -->
 <a href="https://wa.me/50492631045" class="wa" target="_blank" rel="noopener" aria-label="Escribir al Patronato por WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.572-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
   <span>Escribir al Patronato</span>
@@ -415,26 +458,133 @@ details[open]>p{animation:rise var(--m3) var(--out)}
 
 <script>
 (()=>{
-  const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const $=(s,r=document)=>r.querySelector(s);
+  const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 
   // Menú móvil
   const btn=$('.menu-toggle'), menu=$('#menu');
   const setMenu=o=>{menu.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.textContent=o?'Cerrar':'Menú'};
   btn.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
-  $$('a',menu).forEach(a=>a.addEventListener('click',()=>setMenu(false))); document.addEventListener('click',e=>{if(menu.classList.contains('open')&&!menu.contains(e.target)&&!btn.contains(e.target))setMenu(false)}); document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);btn.focus()}});    // Enlace activo según la sección visible const links=$$
-('nav.menu a[href^="#"]');
+  $$('a',menu).forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+  document.addEventListener('click',e=>{
+    if(menu.classList.contains('open')&&!menu.contains(e.target)&&!btn.contains(e.target))setMenu(false);
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);btn.focus()}
+  });
+
+  // Enlace activo según la sección visible
+  const links=$$('nav.menu a[href^="#"]');
   const io=new IntersectionObserver(es=>es.forEach(e=>{
     if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));
   }),{rootMargin:'-40% 0px -55% 0px'});
-  links.forEach(a=>{const s=$(a.getAttribute('href'));s&&io.observe(s)});    // Filtro de comunicados $$('.chip').forEach(c=>c.addEventListener('click',()=>{
-    $$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));$$
-('.aviso').forEach(a=>a.hidden=c.dataset.f!=='todos'&&a.dataset.t!==c.dataset.f);
+  links.forEach(a=>{const s=$(a.getAttribute('href'));s&&io.observe(s)});
+
+  // Filtro de comunicados
+  $$('.chip').forEach(c=>c.addEventListener('click',()=>{
+    $$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));
+    $$('.aviso').forEach(a=>a.hidden=c.dataset.f!=='todos'&&a.dataset.t!==c.dataset.f);
   }));
 
   // Comunicados: se leen de anuncios.json (si no carga, queda el contenido de respaldo del HTML)
   const MES=['ene','feb','mar','abr','may','jun','jul','ago','sept','oct','nov','dic'];
-  fetch('anuncios.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(list=>{
-    if(!Array.isArray(list))return;
-    const box=$('#avisos'),items=list.filter(a=>a&&a.titulo&&a.texto).slice(0,4);
-    box.textContent='';
-    if(!items
+  fetch('anuncios.json?v='+Date.now(),{cache:'no-store'})
+    .then(r=>r.ok?r.json():Promise.reject())
+    .then(list=>{
+      if(!Array.isArray(list))return;
+      const box=$('#avisos'), items=list.filter(a=>a&&a.titulo&&a.texto).slice(0,4);
+      if(!items.length)return;
+      box.textContent='';
+      items.forEach(a=>{
+        const art=document.createElement('article');
+        const tipo=a.tipo==='acceso'?'acceso':'comunicado';
+        art.className='aviso'+(tipo==='acceso'?' acceso':'');
+        art.dataset.t=tipo;
+
+        const left=document.createElement('div');
+        const t=document.createElement('time');
+        t.className='meta';
+        if(a.fecha){
+          t.dateTime=a.fecha;
+          const [y,m,d]=a.fecha.split('-');
+          t.textContent=(y&&m&&d)?`${+d} ${MES[+m-1]||m} ${y}`:a.fecha;
+        }
+        const kind=document.createElement('p');
+        kind.className='meta kind';
+        kind.textContent=tipo==='acceso'?'Control de acceso':'Comunicado oficial';
+        left.append(t,kind);
+
+        const right=document.createElement('div');
+        const h3=document.createElement('h3');
+        h3.textContent=a.titulo;
+        const p=document.createElement('p');
+        p.textContent=a.texto;
+        right.append(h3,p);
+
+        art.append(left,right);
+        box.append(art);
+      });
+    })
+    .catch(()=>{/* Se mantiene el respaldo del HTML */});
+
+  // Buscador de preguntas frecuentes
+  const q=$('#q'), none=$('#none'), clear=$('#clear'), faqItems=$$('#faq details'), faqGroups=$$('#faq .faq-group');
+  const filterFaq=()=>{
+    const term=q.value.trim().toLowerCase();
+    let visible=0;
+    faqItems.forEach(d=>{
+      const match=!term||d.textContent.toLowerCase().includes(term);
+      d.hidden=!match;
+      if(match)visible++;
+    });
+    faqGroups.forEach(g=>{
+      g.hidden=!$$('details',g).some(d=>!d.hidden);
+    });
+    none.hidden=visible>0;
+  };
+  q.addEventListener('input',filterFaq);
+  clear.addEventListener('click',()=>{q.value='';filterFaq();q.focus()});
+
+  // Copiar correo
+  const copyMail=$('#copyMail');
+  copyMail.addEventListener('click',()=>{
+    const mail='patronatoaltosdevalencia@gmail.com';
+    navigator.clipboard?.writeText(mail).then(()=>{
+      const old=copyMail.textContent;
+      copyMail.textContent='Correo copiado';
+      setTimeout(()=>{copyMail.textContent=old},2000);
+    }).catch(()=>{});
+  });
+
+  // Modal de nuevo residente (se abre al cargar la página)
+  const modal=$('#modal');
+  const toggleModal=open=>{
+    modal.classList.toggle('active',open);
+    modal.setAttribute('aria-hidden',String(!open));
+  };
+  window.addEventListener('load',()=>setTimeout(()=>toggleModal(true),400));
+  modal.addEventListener('click',e=>{
+    if(e.target===modal||e.target.closest('[data-close]'))toggleModal(false);
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&modal.classList.contains('active'))toggleModal(false);
+  });
+
+  // Modal de emergencias (izquierda)
+  const emergBtn=$('#openEmerg'), emergModal=$('#emergModal');
+  const toggleEmerg=open=>{
+    emergModal.classList.toggle('active',open);
+    emergModal.setAttribute('aria-hidden',String(!open));
+    if(!open)emergBtn.focus();
+  };
+  emergBtn.addEventListener('click',()=>toggleEmerg(true));
+  emergModal.addEventListener('click',e=>{
+    if(e.target===emergModal||e.target.closest('[data-close-emerg]'))toggleEmerg(false);
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&emergModal.classList.contains('active'))toggleEmerg(false);
+  });
+})();
+</script>
+</body>
+</html>
